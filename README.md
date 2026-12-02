@@ -7,7 +7,7 @@
 - ABIs Android NDK: `armeabi-v7a` (ARM 32 bits), `arm64-v8a` (ARM 64 bits), `x86` (Intel 32 bits) e `x86_64` (Intel 64 bits).
 - OpenGL ES 1.0/1.1: renderizador alternativo GL10 com catálogo estelar e figuras das 88 constelações.
 - OpenGL ES 2.0: renderizador nativo C++ com shaders e cena 3D; aparelhos ES 3.x usam o caminho ES 2.0 compatível.
-- Kotlin 2.4.0, Android SDK, CMake 3.22.1 e JDK 17 para compilação.
+- Kotlin 2.2.21, Android Gradle Plugin 8.13.2, Gradle 8.13, Android SDK 36, CMake 3.22.1 e JDK 17 para compilação.
 
 ## Motor 3D nativo
 - O desenho da cena 3D foi transferido para C++ no Android NDK.
@@ -49,7 +49,7 @@ A localização é processada no aparelho e exibida na tela; esta versão não e
 C# ainda não foi incorporado. O aplicativo usa Kotlin para integração Android, C e C++ para cálculo/renderização nativa. Adicionar .NET para Android apenas para misturar linguagens aumentaria a complexidade e não aceleraria automaticamente a GPU.
 
 ## Compilação
-O workflow do GitHub Actions executa `gradle assembleDebug` com JDK 17 e Gradle 9.5.0 a cada push na branch `main`. Quando a compilação terminar, o APK de depuração será publicado como artefato `observatorio-espacial-debug` na execução do workflow.
+O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com JDK 17, Gradle 8.13 e Android Gradle Plugin 8.13.2 a cada push ou pull request na branch `main`, ou por execução manual. O APK de depuração é publicado como artefato `observatorio-espacial-1.3.0-debug` quando a compilação termina com sucesso.
 
 
 ## Pesquisa de objetos celestes
@@ -83,7 +83,7 @@ O workflow do GitHub Actions executa `gradle assembleDebug` com JDK 17 e Gradle 
 - O APK enviado foi inspecionado como referência de estrutura e recursos. Seus bancos de dados, imagens e demais arquivos não foram incorporados ao projeto sem verificação independente de licença e origem.
 
 ## Ferramentas de compilação
-- Android Gradle Plugin 8.10.1, Gradle 9.5.0 e compileSdk 36, necessários para atender aos metadados da dependência OrbitCore 0.1.0.
+- Android Gradle Plugin 8.13.2, Gradle 8.13 e compileSdk 36. O módulo usa Kotlin 2.2.21, minSdk 26, targetSdk 35 e versionCode 4.
 - targetSdk permanece 35, minSdk permanece 26 e a versão do app continua 1.3.0 (versionCode 4).
 
 
