@@ -38,7 +38,7 @@
 ## Limites e precisão
 A cena é uma base visual/educativa inspirada em planetários como o Stellarium. As posições orbitais dos oito planetas usam vetores do JPL Horizons, calculados numericamente para a janela consultada e animados por interpolação. A escala e o tamanho visual dos planetas são ajustados para a visualização, portanto não estão em escala física. A galeria usa imagens do NASA Image and Video Library. As imagens são registros de missões e observatórios, não vídeo ao vivo; a Via Láctea e o campo estelar ainda são procedurais e não um catálogo astrométrico. O catálogo integrado contém 725 estrelas e as 676 ligações estelares das 88 constelações ocidentais oficiais; os traços são figuras de referência do Stellarium associadas a posições do catálogo HYG/Hipparcos. A orientação astronômica ainda não é corrigida dinamicamente para precessão, nutação, refração ou horizonte topocêntrico. Nenhum aplicativo consegue exibir literalmente todo o Universo em transmissão ao vivo: observações têm limites de cobertura, resolução e atraso.
 
-A localização é processada no aparelho e exibida na tela; esta versão não envia coordenadas a servidores.
+A localização é obtida no aparelho. Quando o usuário consulta posições topocêntricas de corpos naturais ou missões, as coordenadas do observador são incluídas na requisição HTTPS enviada ao NASA/JPL Horizons para calcular azimute e elevação. O monitor de satélites CelesTrak usa as coordenadas localmente para a propagação orbital. As consultas dependem de internet.
 
 ## Catálogo de constelações
 - 88 constelações ocidentais, com abreviação IAU, identificação em lista e desenhos conectados por segmentos estelares.
@@ -59,7 +59,7 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - A tela apresenta azimute, elevação, distância inclinada, subponto terrestre, altitude orbital, velocidade, iluminação solar e previsão de passagens nas próximas 24 horas (elevação mínima de 10°).
 - Um radar polar mostra a direção e a altura angular do satélite em relação ao observador GPS.
 - A precisão depende da época e da qualidade dos elementos orbitais; dados antigos são sinalizados. TLE/OMM não é uma medição instantânea. A visualização topocêntrica de corpos naturais é calculada por efemérides e não é uma transmissão ao vivo.
-- A pesquisa requer conexão com a internet. A localização é usada localmente para compor a consulta ao JPL.
+- A pesquisa requer conexão com a internet. Para consultas topocêntricas, latitude, longitude e altitude aproximada são enviadas ao serviço NASA/JPL Horizons na requisição HTTPS. Consulte a política de privacidade antes de distribuir o aplicativo.
 
 
 
