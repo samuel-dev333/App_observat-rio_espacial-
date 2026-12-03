@@ -7,7 +7,7 @@
 - ABIs Android NDK: `armeabi-v7a` (ARM 32 bits), `arm64-v8a` (ARM 64 bits), `x86` (Intel 32 bits) e `x86_64` (Intel 64 bits).
 - OpenGL ES 1.0/1.1: renderizador alternativo GL10 com catálogo estelar e figuras das 88 constelações.
 - OpenGL ES 2.0: renderizador nativo C++ com shaders e cena 3D; aparelhos ES 3.x usam o caminho ES 2.0 compatível.
-- Kotlin 2.2.21, Android Gradle Plugin 8.13.2, Gradle 8.14.4, Android SDK 36, CMake 3.22.1 e JDK 17 para compilação.
+- Kotlin 2.5.0, Android Gradle Plugin 9.4.0, Gradle 9.6.0, Android SDK 36, CMake 3.22.1 e JDK 17 para compilação.
 
 ## Motor 3D nativo
 - O desenho da cena 3D foi transferido para C++ no Android NDK.
@@ -49,7 +49,7 @@ A localização é obtida no aparelho. Quando o usuário consulta posições top
 C# ainda não foi incorporado. O aplicativo usa Kotlin para integração Android, C e C++ para cálculo/renderização nativa. Adicionar .NET para Android apenas para misturar linguagens aumentaria a complexidade e não aceleraria automaticamente a GPU.
 
 ## Compilação
-O workflow do GitHub Actions usa Ubuntu 24.04, força as ações JavaScript para Node.js 24, usa `actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6` e `actions/upload-artifact@v6`. A compilação executa `gradle --no-daemon :app:assembleDebug` com JDK 17 e Gradle 8.14.4 a cada push ou pull request na branch `main`, ou por execução manual. O APK de depuração é publicado como artefato `observatorio-espacial-2.0.0-debug` quando a compilação termina com sucesso.
+O workflow do GitHub Actions usa Ubuntu 24.04, ações JavaScript com runtime Node.js 24 (`actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6` e `actions/upload-artifact@v7`). A compilação executa `gradle --no-daemon :app:assembleDebug` com JDK 17 e Gradle 9.6.0 a cada push ou pull request na branch `main`, ou por execução manual. O projeto usa Android Gradle Plugin 9.4.0, Kotlin 2.5.0 e NDK 28.2.13676358, em versões estáveis compatíveis entre si. O APK de depuração é publicado como artefato `observatorio-espacial-2.0.0-debug` quando a compilação termina com sucesso.
 
 
 ## Pesquisa de objetos celestes
@@ -83,7 +83,7 @@ O workflow do GitHub Actions usa Ubuntu 24.04, força as ações JavaScript para
 - O APK enviado foi inspecionado como referência de estrutura e recursos. Seus bancos de dados, imagens e demais arquivos não foram incorporados ao projeto sem verificação independente de licença e origem.
 
 ## Ferramentas de compilação
-- Android Gradle Plugin 8.13.2, Gradle 8.14.4 e compileSdk 36. O módulo usa Kotlin 2.2.21, minSdk 26, targetSdk 35 e versionCode 5.
+- Android Gradle Plugin 9.4.0, Gradle 9.6.0 e compileSdk 36. O módulo usa Kotlin 2.5.0, minSdk 26, targetSdk 35 e versionCode 5.
 - targetSdk permanece 35, minSdk permanece 26 e a versão do app é 2.0.0 (versionCode 5).
 
 
