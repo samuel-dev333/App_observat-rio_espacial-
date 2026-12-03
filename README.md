@@ -1,13 +1,13 @@
 # Observatório Espacial 🛰️
 
-**Versão 1.3.0** — aplicativo Android de exploração espacial.
+**Versão 2.0.0** — aplicativo Android de exploração espacial.
 
 ## Compatibilidade
 - Android 8.0 (API 26) ou superior.
 - ABIs Android NDK: `armeabi-v7a` (ARM 32 bits), `arm64-v8a` (ARM 64 bits), `x86` (Intel 32 bits) e `x86_64` (Intel 64 bits).
 - OpenGL ES 1.0/1.1: renderizador alternativo GL10 com catálogo estelar e figuras das 88 constelações.
 - OpenGL ES 2.0: renderizador nativo C++ com shaders e cena 3D; aparelhos ES 3.x usam o caminho ES 2.0 compatível.
-- Kotlin 2.2.21, Android Gradle Plugin 8.13.2, Gradle 8.13, Android SDK 36, CMake 3.22.1 e JDK 17 para compilação.
+- Kotlin 2.2.21, Android Gradle Plugin 8.13.2, Gradle 8.14.4, Android SDK 36, CMake 3.22.1 e JDK 17 para compilação.
 
 ## Motor 3D nativo
 - O desenho da cena 3D foi transferido para C++ no Android NDK.
@@ -49,7 +49,7 @@ A localização é obtida no aparelho. Quando o usuário consulta posições top
 C# ainda não foi incorporado. O aplicativo usa Kotlin para integração Android, C e C++ para cálculo/renderização nativa. Adicionar .NET para Android apenas para misturar linguagens aumentaria a complexidade e não aceleraria automaticamente a GPU.
 
 ## Compilação
-O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com JDK 17, Gradle 8.13 e Android Gradle Plugin 8.13.2 a cada push ou pull request na branch `main`, ou por execução manual. O APK de depuração é publicado como artefato `observatorio-espacial-1.3.0-debug` quando a compilação termina com sucesso.
+O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com JDK 17, Gradle 8.14.4 e Android Gradle Plugin 8.13.2 a cada push ou pull request na branch `main`, ou por execução manual. O APK de depuração é publicado como artefato `observatorio-espacial-2.0.0-debug` quando a compilação termina com sucesso.
 
 
 ## Pesquisa de objetos celestes
@@ -71,7 +71,7 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - A previsão depende do horizonte geométrico e não considera nuvens, poluição luminosa, prédios ou árvores.
 - Satélites artificiais usam elementos GP/OMM do CelesTrak e propagação SGP4/SDP4 local por meio da biblioteca OrbitCore.
 - O indicador D2D/NTN observa se o Android 15 (API 35+) informa uma rede com transporte satelital ativa. Isso detecta a conectividade do próprio telefone, não todos os satélites no céu, e depende de modem, firmware, operadora e serviço compatíveis.
-- A versão atual é 1.3.0 (versionCode 4).
+- A versão atual é 2.0.0 (versionCode 5).
 
 
 ## Catálogo local do céu (inspirado em planetários)
@@ -83,8 +83,8 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - O APK enviado foi inspecionado como referência de estrutura e recursos. Seus bancos de dados, imagens e demais arquivos não foram incorporados ao projeto sem verificação independente de licença e origem.
 
 ## Ferramentas de compilação
-- Android Gradle Plugin 8.13.2, Gradle 8.13 e compileSdk 36. O módulo usa Kotlin 2.2.21, minSdk 26, targetSdk 35 e versionCode 4.
-- targetSdk permanece 35, minSdk permanece 26 e a versão do app continua 1.3.0 (versionCode 4).
+- Android Gradle Plugin 8.13.2, Gradle 8.13 e compileSdk 36. O módulo usa Kotlin 2.2.21, minSdk 26, targetSdk 35 e versionCode 5.
+- targetSdk permanece 35, minSdk permanece 26 e a versão do app é 2.0.0 (versionCode 5).
 
 
 ## Campo estelar 3D e constelações
@@ -101,7 +101,7 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - Perfis médio e econômico reduzem a quantidade desenhada para 300 mil e 100 mil pontos, respectivamente, para limitar uso de memória e carga da GPU em celulares modestos.
 - As estrelas recebem classes de cor aproximadas (azul, branco, amarelo, laranja e vermelho) e tamanhos/brilhos aparentes variados. A distribuição é sintética e serve para visualização, não é um catálogo científico medido.
 - As linhas de constelações continuam sendo padrões didáticos aproximados; esta versão não contém milhões de constelações. A União Astronômica Internacional reconhece 88 constelações oficiais. Um catálogo real com milhões de estrelas/objetos (meta futura de 7 milhões) exige dados astrométricos licenciados, armazenamento compacto e carregamento por setores, não a criação de pontos aleatórios.
-- Versão Android: 1.3.0 (versionCode 4), Android mínimo 8.0 (API 26).
+- Versão Android: 2.0.0 (versionCode 5), Android mínimo 8.0 (API 26).
 
 ## Sondas e telescópios espaciais — NASA/JPL
 - A pesquisa de objetos agora inclui uma categoria para sondas e observatórios espaciais, consultando efemérides do JPL Horizons por meio da API oficial.
@@ -111,7 +111,7 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - Os dados representam efemérides calculadas pelo JPL, não telemetria de bordo em tempo real, comunicação de rádio, vídeo ao vivo ou controle remoto das sondas.
 - Satélites artificiais em órbita terrestre continuam usando CelesTrak/NORAD + SGP4/SDP4; sondas interplanetárias e telescópios espaciais usam JPL Horizons.
 - Documentação: https://ssd-api.jpl.nasa.gov/doc/horizons.html e https://naif.jpl.nasa.gov/pub/naif/toolkit_docs/FORTRAN/req/naif_ids.html.
-- Esta evolução mantém a versão Android em 1.3.0 (versionCode 4).
+- Esta evolução está incluída na versão Android 2.0.0 (versionCode 5).
 
 ## Monitoramento contínuo de satélites e missões
 - Novo painel **Monitoramento Espacial** consulta o grupo público `ACTIVE` do CelesTrak (GP/OMM) e propaga elementos orbitais com SGP4/SDP4 no aparelho.
@@ -120,7 +120,7 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - O painel consulta também as efemérides JPL Horizons das missões Voyager 1/2, New Horizons, Parker Solar Probe, Juno, Hubble, JUICE, Hayabusa2, SOHO e Lucy a cada 10 minutos.
 - **Ao vivo significa atualização periódica de previsões orbitais**. Não é telemetria, comando, rastreamento por rádio nem vídeo de missão. Telemetria real só pode ser exibida quando uma agência publicar um feed de missão compatível.
 - O monitoramento depende de internet e localização; ele para quando o painel é fechado ou o app vai para segundo plano.
-- Compatibilidade mantida: Android 8.0+, OpenGL ES 1.x fallback e ES 2.0 renderer principal. Versão mantida em 1.3.0 / versionCode 4.
+- Compatibilidade mantida: Android 8.0+, OpenGL ES 1.x fallback e ES 2.0 renderer principal. Versão atualizada para 2.0.0 / versionCode 5.
 
 - A busca individual NASA/JPL também aceita outros nomes ou IDs que o JPL Horizons reconheça, além das dez missões de exemplo do monitor automático. A disponibilidade depende da cobertura do catálogo JPL para o alvo e a época consultados.
 
