@@ -49,7 +49,7 @@ A localização é obtida no aparelho. Quando o usuário consulta posições top
 C# ainda não foi incorporado. O aplicativo usa Kotlin para integração Android, C e C++ para cálculo/renderização nativa. Adicionar .NET para Android apenas para misturar linguagens aumentaria a complexidade e não aceleraria automaticamente a GPU.
 
 ## Compilação
-O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com JDK 17, Gradle 8.14.4 e Android Gradle Plugin 8.13.2 a cada push ou pull request na branch `main`, ou por execução manual. O APK de depuração é publicado como artefato `observatorio-espacial-2.0.0-debug` quando a compilação termina com sucesso.
+O workflow do GitHub Actions usa Ubuntu 24.04, força as ações JavaScript para Node.js 24, usa `actions/checkout@v7`, `actions/setup-java@v6`, `gradle/actions/setup-gradle@v6` e `actions/upload-artifact@v6`. A compilação executa `gradle --no-daemon :app:assembleDebug` com JDK 17 e Gradle 8.14.4 a cada push ou pull request na branch `main`, ou por execução manual. O APK de depuração é publicado como artefato `observatorio-espacial-2.0.0-debug` quando a compilação termina com sucesso.
 
 
 ## Pesquisa de objetos celestes
@@ -83,7 +83,7 @@ O workflow do GitHub Actions executa `gradle --no-daemon :app:assembleDebug` com
 - O APK enviado foi inspecionado como referência de estrutura e recursos. Seus bancos de dados, imagens e demais arquivos não foram incorporados ao projeto sem verificação independente de licença e origem.
 
 ## Ferramentas de compilação
-- Android Gradle Plugin 8.13.2, Gradle 8.13 e compileSdk 36. O módulo usa Kotlin 2.2.21, minSdk 26, targetSdk 35 e versionCode 5.
+- Android Gradle Plugin 8.13.2, Gradle 8.14.4 e compileSdk 36. O módulo usa Kotlin 2.2.21, minSdk 26, targetSdk 35 e versionCode 5.
 - targetSdk permanece 35, minSdk permanece 26 e a versão do app é 2.0.0 (versionCode 5).
 
 
