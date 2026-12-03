@@ -116,7 +116,7 @@ object SpacecraftCatalogService {
             connectTimeout = 15000
             readTimeout = 25000
             requestMethod = "GET"
-            setRequestProperty("User-Agent", "ObservatorioEspacial-Android/1.3.0")
+            setRequestProperty("User-Agent", "ObservatorioEspacial-Android/2.0.0")
         }
         return try {
             if (connection.responseCode !in 200..299) throw IllegalStateException("HTTP ${connection.responseCode}")
