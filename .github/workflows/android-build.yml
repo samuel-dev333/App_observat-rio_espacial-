@@ -10,13 +10,8 @@ on:
 permissions:
   contents: read
 
-# Force all JavaScript-based actions to use Node.js 24.
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-
 jobs:
   build:
-    # Keep the known stable Ubuntu image; do not move to Ubuntu 26.
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
@@ -28,16 +23,21 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.14.4
+      - name: Set up Gradle 9.6.0
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.14.4'
+          gradle-version: '9.6.0'
+
+      - name: Show build toolchain
+        run: |
+          java --version
+          gradle --version
 
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
 
       - name: Upload debug APK
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: observatorio-espacial-2.0.0-debug
           path: app/build/outputs/apk/debug/app-debug.apk
