@@ -14,6 +14,8 @@ android {
         versionCode = 5
         versionName = "2.0.0"
 
+        ndkVersion = "28.2.13676358"
+
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
